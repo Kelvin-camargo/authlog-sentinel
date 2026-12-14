@@ -1,0 +1,17 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: bash scripts/reproduzir.sh
+      - run: pip install . && authlog-sentinel examples/auth.log --year 2026
