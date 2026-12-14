@@ -1,0 +1,68 @@
+Mar  3 08:00:00 srv-web01 sshd[4001]: Server listening on 0.0.0.0 port 22.
+Mar  3 08:01:00 srv-web01 CRON[4002]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  3 08:02:00 srv-web01 sshd[4003]: Failed password for alice from 10.0.0.20 port 51022 ssh2
+Mar  3 08:02:08 srv-web01 sshd[4004]: Accepted password for alice from 10.0.0.20 port 51022 ssh2
+Mar  3 08:03:00 srv-web01 sshd[4005]: Accepted publickey for bob from 10.0.0.21 port 40110 ssh2: ED25519 SHA256:abc
+Mar  3 08:03:05 srv-web01 sshd[4006]: pam_unix(sshd:session): session opened for user bob(uid=1001) by (uid=0)
+Mar  3 08:04:00 srv-web01 sudo[4007]: bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/apt update
+Mar  3 08:10:00 srv-web01 sshd[4008]: Failed password for root from 203.0.113.10 port 40000 ssh2
+Mar  3 08:10:05 srv-web01 sshd[4009]: Failed password for root from 203.0.113.10 port 40001 ssh2
+Mar  3 08:10:10 srv-web01 sshd[4010]: Failed password for root from 203.0.113.10 port 40002 ssh2
+Mar  3 08:10:15 srv-web01 sshd[4011]: Failed password for root from 203.0.113.10 port 40003 ssh2
+Mar  3 08:10:20 srv-web01 sshd[4012]: Failed password for root from 203.0.113.10 port 40004 ssh2
+Mar  3 08:10:25 srv-web01 sshd[4013]: Failed password for root from 203.0.113.10 port 40005 ssh2
+Mar  3 08:10:30 srv-web01 sshd[4014]: Failed password for root from 203.0.113.10 port 40006 ssh2
+Mar  3 08:10:35 srv-web01 sshd[4015]: Failed password for root from 203.0.113.10 port 40007 ssh2
+Mar  3 08:10:40 srv-web01 sshd[4016]: Failed password for root from 203.0.113.10 port 40008 ssh2
+Mar  3 08:10:45 srv-web01 sshd[4017]: Failed password for root from 203.0.113.10 port 40009 ssh2
+Mar  3 08:10:50 srv-web01 sshd[4018]: Failed password for root from 203.0.113.10 port 40010 ssh2
+Mar  3 08:10:55 srv-web01 sshd[4019]: Failed password for root from 203.0.113.10 port 40011 ssh2
+Mar  3 08:11:00 srv-web01 sshd[4020]: Failed password for root from 203.0.113.10 port 40012 ssh2
+Mar  3 08:11:05 srv-web01 sshd[4021]: Failed password for root from 203.0.113.10 port 40013 ssh2
+Mar  3 08:11:10 srv-web01 sshd[4022]: Failed password for root from 203.0.113.10 port 40014 ssh2
+Mar  3 08:20:00 srv-web01 sshd[4023]: Invalid user admin from 198.51.100.7 port 50000
+Mar  3 08:20:01 srv-web01 sshd[4024]: Failed password for invalid user admin from 198.51.100.7 port 50000 ssh2
+Mar  3 08:20:12 srv-web01 sshd[4025]: Invalid user test from 198.51.100.7 port 50001
+Mar  3 08:20:13 srv-web01 sshd[4026]: Failed password for invalid user test from 198.51.100.7 port 50001 ssh2
+Mar  3 08:20:24 srv-web01 sshd[4027]: Invalid user oracle from 198.51.100.7 port 50002
+Mar  3 08:20:25 srv-web01 sshd[4028]: Failed password for invalid user oracle from 198.51.100.7 port 50002 ssh2
+Mar  3 08:20:36 srv-web01 sshd[4029]: Invalid user postgres from 198.51.100.7 port 50003
+Mar  3 08:20:37 srv-web01 sshd[4030]: Failed password for invalid user postgres from 198.51.100.7 port 50003 ssh2
+Mar  3 08:20:48 srv-web01 sshd[4031]: Invalid user ubuntu from 198.51.100.7 port 50004
+Mar  3 08:20:49 srv-web01 sshd[4032]: Failed password for invalid user ubuntu from 198.51.100.7 port 50004 ssh2
+Mar  3 08:21:00 srv-web01 sshd[4033]: Invalid user git from 198.51.100.7 port 50005
+Mar  3 08:21:01 srv-web01 sshd[4034]: Failed password for invalid user git from 198.51.100.7 port 50005 ssh2
+Mar  3 08:21:12 srv-web01 sshd[4035]: Invalid user ftpuser from 198.51.100.7 port 50006
+Mar  3 08:21:13 srv-web01 sshd[4036]: Failed password for invalid user ftpuser from 198.51.100.7 port 50006 ssh2
+Mar  3 08:21:24 srv-web01 sshd[4037]: Invalid user guest from 198.51.100.7 port 50007
+Mar  3 08:21:25 srv-web01 sshd[4038]: Failed password for invalid user guest from 198.51.100.7 port 50007 ssh2
+Mar  3 08:30:00 srv-web01 sshd[4039]: Failed password for deploy from 192.0.2.44 port 41000 ssh2
+Mar  3 08:30:09 srv-web01 sshd[4040]: Failed password for deploy from 192.0.2.44 port 41001 ssh2
+Mar  3 08:30:18 srv-web01 sshd[4041]: Failed password for deploy from 192.0.2.44 port 41002 ssh2
+Mar  3 08:30:27 srv-web01 sshd[4042]: Failed password for deploy from 192.0.2.44 port 41003 ssh2
+Mar  3 08:30:36 srv-web01 sshd[4043]: Failed password for deploy from 192.0.2.44 port 41004 ssh2
+Mar  3 08:30:45 srv-web01 sshd[4044]: Failed password for deploy from 192.0.2.44 port 41005 ssh2
+Mar  3 08:31:00 srv-web01 sshd[4045]: Accepted password for deploy from 192.0.2.44 port 41010 ssh2
+Mar  3 08:40:00 srv-web01 sshd[4046]: Accepted password for root from 10.0.0.5 port 33333 ssh2
+Mar  3 08:50:00 srv-web01 sshd[4047]: Failed password for admin from 2001:db8::66 port 42000 ssh2
+Mar  3 08:50:05 srv-web01 sshd[4048]: Failed password for admin from 2001:db8::66 port 42001 ssh2
+Mar  3 08:50:10 srv-web01 sshd[4049]: Failed password for admin from 2001:db8::66 port 42002 ssh2
+Mar  3 08:50:15 srv-web01 sshd[4050]: Failed password for admin from 2001:db8::66 port 42003 ssh2
+Mar  3 08:50:20 srv-web01 sshd[4051]: Failed password for admin from 2001:db8::66 port 42004 ssh2
+Mar  3 08:50:25 srv-web01 sshd[4052]: Failed password for admin from 2001:db8::66 port 42005 ssh2
+Mar  3 08:50:30 srv-web01 sshd[4053]: Failed password for admin from 2001:db8::66 port 42006 ssh2
+Mar  3 08:50:35 srv-web01 sshd[4054]: Failed password for admin from 2001:db8::66 port 42007 ssh2
+Mar  3 08:50:40 srv-web01 sshd[4055]: Failed password for admin from 2001:db8::66 port 42008 ssh2
+Mar  3 08:50:45 srv-web01 sshd[4056]: Failed password for admin from 2001:db8::66 port 42009 ssh2
+Mar  3 08:50:50 srv-web01 sshd[4057]: Failed password for admin from 2001:db8::66 port 42010 ssh2
+Mar  3 08:50:55 srv-web01 sshd[4058]: Failed password for admin from 2001:db8::66 port 42011 ssh2
+Mar  3 10:00:00 srv-web01 sshd[4059]: Failed password for root from 203.0.113.99 port 43000 ssh2
+Mar  3 10:10:00 srv-web01 sshd[4060]: Failed password for root from 203.0.113.99 port 43001 ssh2
+Mar  3 10:20:00 srv-web01 sshd[4061]: Failed password for root from 203.0.113.99 port 43002 ssh2
+Mar  3 10:30:00 srv-web01 sshd[4062]: Failed password for root from 203.0.113.99 port 43003 ssh2
+Mar  3 10:40:00 srv-web01 sshd[4063]: Failed password for root from 203.0.113.99 port 43004 ssh2
+Mar  3 10:50:00 srv-web01 sshd[4064]: Failed password for root from 203.0.113.99 port 43005 ssh2
+Mar  3 11:00:00 srv-web01 sshd[4065]: Failed password for root from 203.0.113.99 port 43006 ssh2
+Mar  3 11:10:00 srv-web01 sshd[4066]: Failed password for root from 203.0.113.99 port 43007 ssh2
+Mar  3 11:20:00 srv-web01 sshd[4067]: Failed password for root from 203.0.113.99 port 43008 ssh2
+Mar  3 12:00:00 srv-web01 sshd[4068]: Received disconnect from 10.0.0.21 port 40110:11: disconnected by user
