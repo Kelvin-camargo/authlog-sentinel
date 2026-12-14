@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "authlog-sentinel"
+version = "1.0.0"
+description = "Detecta forca bruta, password spraying e possiveis invasoes em logs SSH"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Kelvin Machado Camargo"}]
+dependencies = []
+
+[project.scripts]
+authlog-sentinel = "authlog_sentinel.cli:main"
+
+[tool.setuptools]
+packages = ["authlog_sentinel"]
