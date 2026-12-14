@@ -1,0 +1,78 @@
+RELATO - TAREFA 3: CRIACAO ASSISTIDA POR IA DE UM ARTEFATO EM CIBERSEGURANCA
+Aluno: Kelvin Machado Camargo - Laboratorio de Engenharia de Artefatos de Software - Unipampa 2026/2
+
+
+1. REPOSITORIO
+   https://github.com/Kelvin-camargo/authlog-sentinel   (versao avaliada: tag v1.0.0)
+
+2. MODELOS DE IA USADOS EM CADA ETAPA
+   - Desenvolvimento do codigo: Claude Opus 5.5 (Anthropic), usado como agente
+     com acesso a um terminal Linux (Ubuntu 24.04), onde escreveu, executou e
+     testou o codigo.
+   - Geracao do README: Claude Opus 5.5, na mesma sessao.
+   - Revisao do artefato: Claude Opus 5.5, com um prompt de revisor do CTA
+     (docs/REVISAO_IA.md).
+
+3. PRINCIPAIS PROMPTS
+   3.1 Prompt inicial (delegacao ampla), enviado por mim:
+       "faca o restante ou pelo menos adiante o que falta [...] voce tem
+       liberdade para fazer o que quiser para terminar essas tarefas"
+       Resultado: a IA leu o enunciado da Tarefa 3 no Classroom e escolheu
+       sozinha o problema (deteccao de ataques em logs SSH). Foi um prompt
+       vago: a decisao do problema ficou com a IA, nao comigo.
+
+   3.2 Decomposicao que a IA fez a partir do enunciado:
+       (1) parser de linhas do sshd -> (2) regras de deteccao com janela
+       deslizante -> (3) CLI com texto/JSON/CSV -> (4) log sintetico com
+       cenarios conhecidos -> (5) testes -> (6) README no padrao SBSeg ->
+       (7) revisao critica -> (8) correcoes.
+
+   3.3 Exemplo de resultado inadequado e refinamento:
+       A primeira versao do detector, rodada no log de exemplo, gerou um
+       "BRUTE_FORCE" para o IP de spraying, que so tinha feito 8 tentativas.
+       Causa: o OpenSSH escreve duas linhas por tentativa com usuario
+       inexistente ("Invalid user X" e "Failed password for invalid user X")
+       e as duas eram contadas. A correcao separou a "sondagem" da "falha".
+       Tambem foi um resultado inadequado o alerta dizer "10 falhas" para um
+       ataque com 15: ele congelava a contagem no momento do disparo. O
+       refinamento criou o conceito de "episodio".
+       Em ambos os casos, o erro so apareceu porque o log de exemplo tinha
+       cenarios com resposta conhecida.
+
+   3.4 Prompt de revisao: esta em docs/REVISAO_IA.md.
+
+4. DECISOES QUE A IA NAO RESOLVEU SOZINHA / QUE EXIGEM JULGAMENTO HUMANO
+   - Limiares padrao (10 falhas, 5 usuarios, 300 s): escolhidos por analogia
+     com fail2ban e sshguard, sem logs reais para calibrar.
+   - Se "Connection closed ... [preauth]" deve contar como falha: a escolha
+     foi contar so como sondagem, para evitar contagem dupla. E uma
+     escolha discutivel.
+   - Fuso horario de logs syslog (que nao registram fuso): a ferramenta
+     assume UTC.
+   - O README inicial afirmava "testado em Debian 12" e "macOS/Windows" sem
+     que isso tivesse acontecido. Essas afirmacoes foram removidas.
+
+5. RESUMO DA REVISAO POR IA (detalhes em docs/REVISAO_IA.md)
+   Problemas apontados: 8. Corrigidos: 6.
+   - contagem dupla de tentativas (corrigido);
+   - alerta com contagem congelada (corrigido com episodios);
+   - linhas "[preauth]" ignoradas (corrigido em parte);
+   - incompatibilidade de datas com Python 3.9 (corrigido e testado em 3.9);
+   - afirmacoes nao verificadas no README (corrigido);
+   - memoria crescendo com o numero de IPs (corrigido com limpeza periodica).
+   Nao implementados, com justificativa: deteccao de ataques distribuidos e
+   calibracao com logs reais.
+
+6. REFLEXAO CRITICA
+   O que a IA acelerou: o artefato completo (codigo, 27 testes, README,
+   CI, empacotamento) foi produzido em uma unica sessao.
+   O que a IA fez bem: estruturar o repositorio no padrao de artefatos e
+   criar um log de exemplo com cenarios de resposta conhecida, o que
+   permitiu encontrar os proprios bugs.
+   Erros gerados pela IA: os dois bugs de logica da secao 3.3, uma
+   incompatibilidade com Python 3.9 e afirmacoes falsas de teste no README.
+   Os bugs foram pegos pelo exemplo e pelos testes, e as afirmacoes falsas
+   foram pegas pela revisao.
+   Importancia da validacao: nenhum desses erros apareceria so lendo o
+   codigo. Todos foram encontrados executando.
+   Limitacao do processo: o mesmo modelo escreveu e revisou o codigo.
