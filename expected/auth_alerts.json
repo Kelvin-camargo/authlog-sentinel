@@ -1,0 +1,83 @@
+{
+  "summary": {
+    "lines": 68,
+    "events": 63,
+    "ignored": 5,
+    "events_by_kind": {
+      "accepted": 4,
+      "failed": 43,
+      "invalid": 8,
+      "probe": 8
+    },
+    "alerts": 5
+  },
+  "alerts": [
+    {
+      "rule": "COMPROMISE",
+      "severity": "critical",
+      "ip": "192.0.2.44",
+      "first_seen": "2026-03-03T08:30:00+00:00",
+      "last_seen": "2026-03-03T08:31:00+00:00",
+      "count": 6,
+      "users": [
+        "deploy"
+      ],
+      "detail": "login aceito para 'deploy' apos 6 falhas em <= 300s"
+    },
+    {
+      "rule": "ROOT_LOGIN",
+      "severity": "high",
+      "ip": "10.0.0.5",
+      "first_seen": "2026-03-03T08:40:00+00:00",
+      "last_seen": "2026-03-03T08:40:00+00:00",
+      "count": 1,
+      "users": [
+        "root"
+      ],
+      "detail": "login direto como root aceito"
+    },
+    {
+      "rule": "BRUTE_FORCE",
+      "severity": "medium",
+      "ip": "203.0.113.10",
+      "first_seen": "2026-03-03T08:10:00+00:00",
+      "last_seen": "2026-03-03T08:11:10+00:00",
+      "count": 15,
+      "users": [
+        "root"
+      ],
+      "detail": "15 falhas de autenticacao"
+    },
+    {
+      "rule": "SPRAY",
+      "severity": "medium",
+      "ip": "198.51.100.7",
+      "first_seen": "2026-03-03T08:20:00+00:00",
+      "last_seen": "2026-03-03T08:21:25+00:00",
+      "count": 8,
+      "users": [
+        "admin",
+        "ftpuser",
+        "git",
+        "guest",
+        "oracle",
+        "postgres",
+        "test",
+        "ubuntu"
+      ],
+      "detail": "8 usuarios distintos tentados"
+    },
+    {
+      "rule": "BRUTE_FORCE",
+      "severity": "medium",
+      "ip": "2001:db8::66",
+      "first_seen": "2026-03-03T08:50:00+00:00",
+      "last_seen": "2026-03-03T08:50:55+00:00",
+      "count": 12,
+      "users": [
+        "admin"
+      ],
+      "detail": "12 falhas de autenticacao"
+    }
+  ]
+}
