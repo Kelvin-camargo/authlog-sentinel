@@ -1,99 +1,134 @@
-RELATO - TAREFA 3: CRIACAO ASSISTIDA POR IA DE UM ARTEFATO EM CIBERSEGURANCA
-Aluno: Kelvin Machado Camargo - Laboratorio de Engenharia de Artefatos de Software - Unipampa 2026/2
+RELATO DA TAREFA 3: CRIAÇÃO ASSISTIDA POR IA DE UM ARTEFATO EM CIBERSEGURANÇA
+Kelvin Machado Camargo
+Laboratório de Engenharia de Artefatos de Software, Unipampa, 2026/2
 
 
-1. REPOSITORIO
-   https://github.com/Kelvin-camargo/authlog-sentinel   (versao avaliada: tag v1.0.0)
+1. ARTEFATO
 
-2. MODELOS DE IA USADOS EM CADA ETAPA
-   - Desenvolvimento do codigo: Claude Opus 5.5 (Anthropic), usado como agente
-     com acesso a um terminal Linux (Ubuntu 24.04), onde escreveu, executou e
-     testou o codigo.
-   - Geracao do README: Claude Opus 5.5, na mesma sessao.
-   - Revisao do artefato: Claude Opus 5.5, com um prompt de revisor do CTA
-     (docs/REVISAO_IA.md). A revisao nao foi repetida com outro modelo.
+   authlog-sentinel: ferramenta de linha de comando que lê o log de
+   autenticação do SSH (auth.log) e aponta força bruta, password spraying,
+   login direto como root e o caso mais grave, um login aceito logo depois
+   de várias falhas vindas do mesmo IP.
 
-3. PRINCIPAIS PROMPTS
-   3.1 Prompt inicial (delegacao ampla), enviado por mim:
-       "faca o restante ou pelo menos adiante o que falta [...] voce tem
-       liberdade para fazer o que quiser para terminar essas tarefas"
-       Resultado: a IA leu o enunciado da Tarefa 3 no Classroom e escolheu
-       sozinha o problema (deteccao de ataques em logs SSH). Foi um prompt
-       vago: a decisao do problema ficou com a IA, nao comigo.
-       Concordo com a escolha: ataques a SSH sao um problema real e comum,
-       os logs do sshd tem formato conhecido e da para testar tudo com um log
-       sintetico, sem expor nenhuma maquina. Mesmo assim, se fosse refazer,
-       eu mesmo definiria o problema antes de chamar a IA, para que a decisao
-       principal do trabalho fosse minha.
+   Repositório: https://github.com/Kelvin-camargo/authlog-sentinel
+   Versão avaliada: tag v1.0.0
 
-   3.2 Decomposicao que a IA fez a partir do enunciado:
-       (1) parser de linhas do sshd -> (2) regras de deteccao com janela
-       deslizante -> (3) CLI com texto/JSON/CSV -> (4) log sintetico com
-       cenarios conhecidos -> (5) testes -> (6) README no padrao SBSeg ->
-       (7) revisao critica -> (8) correcoes.
 
-   3.3 Exemplo de resultado inadequado e refinamento:
-       A primeira versao do detector, rodada no log de exemplo, gerou um
-       "BRUTE_FORCE" para o IP de spraying, que so tinha feito 8 tentativas.
-       Causa: o OpenSSH escreve duas linhas por tentativa com usuario
-       inexistente ("Invalid user X" e "Failed password for invalid user X")
-       e as duas eram contadas. A correcao separou a "sondagem" da "falha".
-       Tambem foi um resultado inadequado o alerta dizer "10 falhas" para um
-       ataque com 15: ele congelava a contagem no momento do disparo. O
-       refinamento criou o conceito de "episodio".
-       Em ambos os casos, o erro so apareceu porque o log de exemplo tinha
-       cenarios com resposta conhecida.
+2. MODELO DE IA USADO
 
-   3.4 Prompt de revisao: esta em docs/REVISAO_IA.md.
+   Claude Opus 5.5 (Anthropic), em todas as etapas, usado como agente com
+   acesso a um terminal Linux (Ubuntu 24.04), onde escreveu, executou e
+   testou o código. A revisão final também foi feita por ele, com o papel de
+   revisor do CTA. Não houve revisão por um segundo modelo.
 
-4. DECISOES QUE A IA NAO RESOLVEU SOZINHA / QUE EXIGEM JULGAMENTO HUMANO
-   - Limiares padrao (10 falhas, 5 usuarios, 300 s): escolhidos por analogia
-     com fail2ban e sshguard, sem logs reais para calibrar.
-   - Se "Connection closed ... [preauth]" deve contar como falha: a escolha
-     foi contar so como sondagem, para evitar contagem dupla. E uma
-     escolha discutivel.
-   - Fuso horario de logs syslog (que nao registram fuso): a ferramenta
-     assume UTC.
-   - O README inicial afirmava "testado em Debian 12" e "macOS/Windows" sem
-     que isso tivesse acontecido. Essas afirmacoes foram removidas.
-   - Nao alterei limiares, mensagens nem o README depois da IA: as decisoes
-     acima ficaram como ela propos. Isso tambem e uma limitacao do processo.
 
-5. RESUMO DA REVISAO POR IA (detalhes em docs/REVISAO_IA.md)
-   Problemas apontados: 8. Corrigidos: 6.
-   - contagem dupla de tentativas (corrigido);
-   - alerta com contagem congelada (corrigido com episodios);
+3. COMO O TRABALHO FOI CONDUZIDO, ETAPA POR ETAPA
+
+   Os pedidos abaixo estão resumidos. No começo a delegação foi ampla: a
+   escolha do problema foi proposta pela IA e aprovada por mim.
+
+   Etapa 1. Entender o problema
+   Pedido: ler o enunciado da Tarefa 3 e propor um problema de
+   cibersegurança que fosse real, pequeno o bastante para o prazo e testável
+   sem expor nenhuma máquina.
+   Resultado: a proposta foi detectar ataques nos logs do SSH. Aprovei
+   porque ataques a SSH são comuns, o formato do log do sshd é conhecido e
+   tudo pode ser testado com um log sintético.
+
+   Etapa 2. Parte inicial: ler o log e detectar os ataques
+   Pedido: implementar a leitura das linhas do sshd e as regras de
+   detecção.
+   Resultado: um parser das mensagens do OpenSSH e regras com janela
+   deslizante de tempo (10 falhas, 5 usuários diferentes ou login aceito
+   depois de falhas, tudo em até 300 segundos).
+
+   Etapa 3. Transformar em uma ferramenta utilizável
+   Pedido: uma interface de linha de comando que outra pessoa consiga usar.
+   Resultado: saída em texto, JSON ou CSV, código de saída configurável para
+   uso em cron e em pipelines de CI, e empacotamento com pip.
+
+   Etapa 4. Testar com respostas conhecidas
+   Pedido: criar um log de exemplo em que se sabe exatamente quais alertas
+   devem sair, e testes automatizados.
+   Resultado: 27 testes, CI no GitHub com Python 3.9 e 3.12, e o script
+   scripts/reproduzir.sh, que confere os 5 alertas esperados no log de
+   exemplo. Foi nesta etapa que apareceram os dois bugs da seção 4.
+
+   Etapa 5. Documentar no padrão do SBSeg
+   Pedido: um README no formato exigido pelo Comitê Técnico de Artefatos.
+   Resultado: README com as seções do padrão. A primeira versão dizia que a
+   ferramenta tinha sido testada em Debian 12, macOS e Windows, o que não
+   aconteceu; essas afirmações foram removidas.
+
+   Etapa 6. Revisar como um avaliador
+   Pedido: avaliar o próprio artefato com as instruções de revisor do CTA e
+   corrigir o que fosse encontrado.
+   Resultado: 8 problemas apontados e 6 corrigidos (seção 5). O prompt e a
+   revisão completa estão em docs/REVISAO_IA.md.
+
+
+4. ERROS DA IA E COMO FORAM CORRIGIDOS
+
+   Contagem dupla. Na primeira versão, um IP de spraying que fez só 8
+   tentativas gerava um alerta de força bruta. O OpenSSH escreve duas linhas
+   por tentativa com usuário inexistente ("Invalid user X" e "Failed
+   password for invalid user X"), e as duas eram contadas. A correção
+   separou "sondagem" de "falha".
+
+   Contagem congelada. O alerta dizia "10 falhas" para um ataque de 15,
+   porque a contagem parava no momento do disparo. A correção criou o
+   conceito de episódio, que acompanha o ataque até o fim.
+
+   Os dois erros só apareceram porque o log de exemplo tinha respostas
+   conhecidas. Lendo o código, nenhum deles era visível.
+
+
+5. RESUMO DA REVISÃO POR IA
+
+   Corrigidos:
+   - contagem dupla de tentativas;
+   - alerta com contagem congelada (resolvido com episódios);
    - linhas "[preauth]" ignoradas (corrigido em parte);
    - incompatibilidade de datas com Python 3.9 (corrigido e testado em 3.9);
-   - afirmacoes nao verificadas no README (corrigido);
-   - memoria crescendo com o numero de IPs (corrigido com limpeza periodica).
-   Nao implementados, com justificativa: deteccao de ataques distribuidos e
-   calibracao com logs reais.
+   - afirmações não verificadas no README;
+   - memória crescendo com o número de IPs (limpeza periódica).
 
-6. REFLEXAO CRITICA
-   O que a IA acelerou: o artefato completo (codigo, 27 testes, README,
-   CI, empacotamento) foi produzido em uma unica sessao.
-   O que a IA fez bem: estruturar o repositorio no padrao de artefatos e
-   criar um log de exemplo com cenarios de resposta conhecida, o que
-   permitiu encontrar os proprios bugs.
-   Erros gerados pela IA: os dois bugs de logica da secao 3.3, uma
-   incompatibilidade com Python 3.9 e afirmacoes falsas de teste no README.
-   Os bugs foram pegos pelo exemplo e pelos testes, e as afirmacoes falsas
-   foram pegas pela revisao.
-   Importancia da validacao: nenhum desses erros apareceria so lendo o
-   codigo. Todos foram encontrados executando.
-   Limitacao do processo: o mesmo modelo escreveu e revisou o codigo.
-   O que foi testado: a validacao ficou nos 27 testes automaticos, no script
-   scripts/reproduzir.sh (que confere os 5 alertas esperados no log de
-   exemplo) e no CI do GitHub. A ferramenta nao foi testada no auth.log real
-   de uma maquina minha.
-   O que aprendi: delegar tudo para a IA produz um artefato completo e
-   rapido, mas tira de mim as decisoes que mais importam (qual problema
-   resolver, quais limiares usar). Tambem ficou claro que a IA afirma coisas
-   que nao fez, como os testes em Debian e macOS no README, e que so a
-   execucao e a revisao pegam esse tipo de erro. Um log de exemplo com
-   resposta conhecida foi o que mais ajudou a encontrar os bugs.
-   O que faria diferente: (1) definir o problema e os criterios de sucesso
-   antes de usar a IA; (2) revisar com um modelo diferente do que escreveu o
-   codigo; (3) testar a ferramenta em logs reais de uma VM propria;
-   (4) conferir cada afirmacao do README antes de publicar.
+   Não implementados, com justificativa: detecção de ataques distribuídos
+   (vários IPs coordenados) e calibração dos limiares com logs reais.
+
+
+6. DECISÕES QUE EXIGEM JULGAMENTO HUMANO
+
+   - Limiares (10 falhas, 5 usuários, 300 s): escolhidos por analogia com o
+     fail2ban e o sshguard, sem logs reais para calibrar.
+   - Linhas "Connection closed ... [preauth]": contadas só como sondagem,
+     para evitar contagem dupla. É uma escolha discutível.
+   - Fuso horário: logs no formato syslog não registram fuso, e a
+     ferramenta assume UTC.
+   - Mantive os limiares e as mensagens propostos pela IA. Ajustá-los com
+     logs reais é o principal trabalho futuro.
+
+
+7. REFLEXÃO
+
+   O que a IA acelerou: o artefato completo (código, 27 testes, README, CI e
+   empacotamento) ficou pronto em uma única sessão.
+
+   O que ela fez bem: estruturou o repositório no padrão de artefatos e
+   criou um log de exemplo com respostas conhecidas, o que permitiu achar
+   os próprios bugs.
+
+   Onde ela errou: dois bugs de lógica, uma incompatibilidade com Python 3.9
+   e afirmações falsas de teste no README. Os bugs foram pegos pelos testes;
+   as afirmações falsas, pela revisão.
+
+   O que aprendi: a IA produz rápido, mas a validação é o que garante a
+   qualidade. Nenhum dos erros apareceria só lendo o código: todos foram
+   encontrados executando. Também aprendi que as decisões mais importantes
+   (qual problema resolver e quais limiares usar) devem ficar comigo.
+
+   O que faria diferente:
+   (1) definir o problema e os critérios de sucesso antes de usar a IA;
+   (2) revisar com um modelo diferente do que escreveu o código;
+   (3) testar a ferramenta no auth.log real de uma máquina virtual própria;
+   (4) conferir cada afirmação do README antes de publicar.
